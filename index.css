@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors in oklch */
+    --bg-base: oklch(98% 0.005 280); /* #FAFAFB creamy white */
+    --bg-card: oklch(100% 0 0); /* #FFFFFF pure white */
+    --border: oklch(92% 0.005 280); /* #E8E4EC soft gray */
+    
+    /* Primary accent */
+    --accent: oklch(63% 0.24 285); /* #7C5CFC vivid violet */
+    --accent-hover: oklch(58% 0.26 285);
+    
+    /* Brand colors in oklch */
+    --brand-optimaviz: oklch(52% 0.22 280); /* #6B4EE6 deep purple */
+    --brand-taskgo: oklch(72% 0.15 65); /* #F5A623 warm tangerine orange */
+    --brand-idao: oklch(58% 0.18 265); /* #4A6CF7 indigo blue */
+    --brand-optimaclean: oklch(65% 0.15 240); /* #3BA3F5 teal-blue */
+    --brand-nestwise: oklch(75% 0.12 85); /* #D4A843 amber gold */
+    
+    /* Text colors */
+    --text-primary: oklch(45% 0.02 280); /* #6E6B78 warm slate */
+    --text-secondary: oklch(60% 0.02 280);
+    --text-muted: oklch(70% 0.015 280);
+    
+    /* Semantic colors */
+    --success: oklch(72% 0.15 155); /* #4ADE80 mint green */
+    --warning: oklch(80% 0.13 85); /* #FBBF24 soft amber */
+    --info: oklch(72% 0.12 240); /* #60A5FA sky blue */
+    --error: oklch(62% 0.22 25);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 oklch(0% 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 oklch(0% 0 0 / 0.1), 0 1px 2px -1px oklch(0% 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.1), 0 2px 4px -2px oklch(0% 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px oklch(0% 0 0 / 0.1), 0 4px 6px -4px oklch(0% 0 0 / 0.1);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Large faint radial gradients background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 10% 20%, oklch(63% 0.24 285 / 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, oklch(72% 0.15 65 / 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, oklch(65% 0.15 240 / 0.07) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
